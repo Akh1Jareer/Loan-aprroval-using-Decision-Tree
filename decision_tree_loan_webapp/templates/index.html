@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Approval Predictor</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #172033;
+}
+
+.wrapper {
+    width: min(760px, 92%);
+    margin: 45px auto;
+}
+
+.header {
+    background: #172033;
+    color: white;
+    padding: 30px;
+    border-radius: 18px 18px 0 0;
+}
+
+.header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.header p {
+    margin: 0;
+    opacity: .8;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.08);
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd3df;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 22px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.error {
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f6f7f9;
+    border-radius: 10px;
+    color: #596579;
+    text-align: center;
+}
+
+.note {
+    margin-top: 18px;
+    color: #687386;
+    font-size: 13px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+    <div class="header">
+        <h1>🌳 Loan Approval Predictor</h1>
+        <p>Decision Tree Classification Model</p>
+    </div>
+
+    <div class="card">
+
+        <form method="POST">
+
+            <div class="field">
+                <label for="income">Annual Income (₹)</label>
+                <input
+                    id="income"
+                    name="income"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="e.g. 60000"
+                    value="{{ values.income }}"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="credit">Credit Score</label>
+                <input
+                    id="credit"
+                    name="credit"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="e.g. 740"
+                    value="{{ values.credit }}"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="loan">Loan Amount (₹)</label>
+                <input
+                    id="loan"
+                    name="loan"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="e.g. 350000"
+                    value="{{ values.loan }}"
+                    required
+                >
+            </div>
+
+            <button type="submit">Check Loan Approval</button>
+
+        </form>
+
+        {% if result %}
+        <div class="result {{ result_class }}">
+            {{ result }}
+        </div>
+        {% endif %}
+
+        <div class="info">
+            Model Accuracy:
+            <strong>{{ "%.2f"|format(accuracy) }}</strong>
+        </div>
+
+        <div class="note">
+            Prediction is based on the Decision Tree model trained on the sample dataset.
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
